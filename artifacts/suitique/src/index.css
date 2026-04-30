@@ -76,55 +76,56 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 40 60% 96%;
-  --foreground: 20 40% 16%;
-  --border: 36 30% 83%;
+  --background: 40 52% 95%; /* #FBF6EC */
+  --foreground: 20 16% 20%; /* Dark espresso */
+  --border: 38 40% 85%;
   
-  --card: 40 60% 96%;
-  --card-foreground: 20 40% 16%;
-  --card-border: 36 30% 83%;
+  --card: 40 52% 95%;
+  --card-foreground: 20 16% 20%;
+  --card-border: 38 40% 85%;
 
-  --sidebar: 40 60% 96%;
-  --sidebar-foreground: 20 40% 16%;
-  --sidebar-border: 36 30% 83%;
+  --sidebar: 40 52% 95%;
+  --sidebar-foreground: 20 16% 20%;
+  --sidebar-border: 38 40% 85%;
   --sidebar-primary: 38 52% 47%;
-  --sidebar-primary-foreground: 40 60% 96%;
+  --sidebar-primary-foreground: 40 52% 95%;
   --sidebar-accent: 38 40% 88%;
-  --sidebar-accent-foreground: 20 40% 16%;
+  --sidebar-accent-foreground: 20 16% 20%;
   --sidebar-ring: 38 52% 47%;
 
-  --popover: 40 60% 96%;
-  --popover-foreground: 20 40% 16%;
-  --popover-border: 36 30% 83%;
+  --popover: 40 52% 95%;
+  --popover-foreground: 20 16% 20%;
+  --popover-border: 38 40% 85%;
 
-  --primary: 38 52% 47%;
-  --primary-foreground: 40 60% 96%;
+  --primary: 38 52% 47%; /* Gold #B8893A */
+  --primary-foreground: 40 52% 95%;
 
-  --secondary: 350 56% 27%;
-  --secondary-foreground: 40 60% 96%;
+  --secondary: 350 56% 27%; /* Maroon */
+  --secondary-foreground: 40 52% 95%;
 
   --muted: 38 40% 88%;
-  --muted-foreground: 20 20% 40%;
+  --muted-foreground: 20 10% 40%;
 
-  --accent: 38 40% 88%;
-  --accent-foreground: 20 40% 16%;
+  --accent: 38 52% 47%; /* Gold */
+  --accent-foreground: 40 52% 95%;
 
   --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 40 60% 96%;
+  --destructive-foreground: 40 52% 95%;
 
-  --input: 36 30% 83%;
+  --input: 38 40% 85%;
   --ring: 38 52% 47%;
   
   --chart-1: 38 52% 47%;
   --chart-2: 350 56% 27%;
-  --chart-3: 20 40% 16%;
+  --chart-3: 20 16% 20%;
   --chart-4: 38 40% 88%;
-  --chart-5: 36 30% 83%;
+  --chart-5: 38 40% 85%;
 
+  /* Font substitution: Bharvati doesn't exist on free CDNs. Using Cormorant Garamond */
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Cormorant Garamond', Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: 0.25rem;
+  --radius: 0.5rem;
 
   --shadow-2xs: 0px 2px 0px 0px hsl(38 52% 47% / 0.05);
   --shadow-xs: 0px 2px 0px 0px hsl(38 52% 47% / 0.05);
