@@ -1,0 +1,85 @@
+uploads = []
+
+[[generated]]
+id = "Kos-snng_iPzYjWQIAke_"
+uri = "file://artifacts/suitique/src/assets/products/product-1.png"
+type = "image"
+title = "Maroon bridal lehenga"
+
+[[generated]]
+id = "O7lCrx3n_ewuAVc4AJnw2"
+uri = "file://artifacts/suitique/src/assets/products/product-2.png"
+type = "image"
+title = "Ivory Banarasi silk saree"
+
+[[generated]]
+id = "xKtFri4vSmNkCNDiKYiIt"
+uri = "file://artifacts/suitique/src/assets/products/product-3.png"
+type = "image"
+title = "Emerald green Anarkali"
+
+[[generated]]
+id = "Zgf6UH3uHr_x94u11XHyk"
+uri = "file://artifacts/suitique/src/assets/products/product-4.png"
+type = "image"
+title = "Pastel peach draped gown"
+
+[[generated]]
+id = "H28bZ29HGpAYwcp9fBmca"
+uri = "file://artifacts/suitique/src/assets/products/product-5.png"
+type = "image"
+title = "Midnight blue salwar kameez"
+
+[[generated]]
+id = "4jewt0XCpVB5EhNZCgWhp"
+uri = "file://artifacts/suitique/src/assets/products/product-6.png"
+type = "image"
+title = "Dusty rose chikankari kurta"
+
+[[generated]]
+id = "yUYZbPhCrRUSto2gRSVBY"
+uri = "file://artifacts/suitique/src/assets/products/product-7.png"
+type = "image"
+title = "Red bridal lehenga"
+
+[[generated]]
+id = "Dz5PLMomcbGAtvYiw0GdK"
+uri = "file://artifacts/suitique/src/assets/products/product-8.png"
+type = "image"
+title = "Mustard yellow Chanderi saree"
+
+[[generated]]
+id = "h4h_VebDD0XKtTE3soS_U"
+uri = "file://artifacts/suitique/src/assets/products/product-9.png"
+type = "image"
+title = "Champagne gold tissue lehenga"
+
+[[generated]]
+id = "6t4MjyNk9QWiaYp2MLI4H"
+uri = "file://artifacts/suitique/src/assets/products/product-10.png"
+type = "image"
+title = "Teal velvet cape set"
+
+[[outputs]]
+id = "3zV2A-IlCqbGv3FC7ooWd"
+uri = "file://artifacts/suitique/src/assets/lifestyle/hero-1.jpg"
+type = "image"
+title = "editorial fashion photography, Indian bride in ornate lehenga, warm studio lighting, cinematic"
+
+[[outputs]]
+id = "TDFQzFVuLDkEvkXykWbzp"
+uri = "file://artifacts/suitique/src/assets/lifestyle/collection-festive.jpg"
+type = "image"
+title = "indian woman in festive silk saree, fashion photography, warm lighting"
+
+[[outputs]]
+id = "4n0tteMot_JORIt3i36j3"
+uri = "file://artifacts/suitique/src/assets/lifestyle/collection-everyday.jpg"
+type = "image"
+title = "indian woman in elegant minimalist cotton anarkali, fashion photography, warm lighting"
+
+[[outputs]]
+id = "amREk5e7joyXZ_BdX2Zvu"
+uri = "file://artifacts/suitique/src/assets/lifestyle/collection-sangeet.jpg"
+type = "image"
+title = "indian woman twirling in mirrored lehenga for sangeet, fashion photography, warm lighting"
