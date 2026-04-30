@@ -25,17 +25,26 @@ const AnnouncementBar = () => {
   }, []);
 
   return (
-    <div className="bg-foreground text-background py-2 px-4 text-center text-[10px] tracking-widest uppercase font-medium overflow-hidden h-8 relative flex items-center justify-center">
-      {messages.map((msg, idx) => (
-        <div
-          key={idx}
-          className={`absolute transition-opacity duration-1000 ease-in-out ${
-            idx === currentIndex ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          {msg}
-        </div>
-      ))}
+    <div className="bg-secondary text-secondary-foreground py-2 px-4 text-center text-[10px] tracking-widest uppercase font-medium overflow-hidden h-8 relative flex items-center justify-center">
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent w-full h-full pointer-events-none animate-shimmer" />
+      <div className="relative w-full h-full perspective-[1000px] flex items-center justify-center">
+        {messages.map((msg, idx) => (
+          <div
+            key={idx}
+            className={`absolute flex items-center justify-center gap-2 w-full transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+              idx === currentIndex 
+                ? "opacity-100 rotate-x-0 translate-y-0" 
+                : idx < currentIndex 
+                  ? "opacity-0 -rotate-x-90 -translate-y-4"
+                  : "opacity-0 rotate-x-90 translate-y-4"
+            }`}
+          >
+            <OrnamentalMandala variant="lotus" size={10} className="text-primary hidden sm:block" />
+            <span>{msg}</span>
+            <OrnamentalMandala variant="lotus" size={10} className="text-primary hidden sm:block" />
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
@@ -292,19 +301,20 @@ const DecorativeDivider = () => (
 const Footer = () => {
   return (
     <>
-      <section className="bg-background pt-20 pb-10 border-t border-border/50">
-        <div className="container mx-auto px-4 md:px-8">
+      <section className="bg-background pt-20 pb-10 border-t border-border/50 bg-jali relative">
+        <div className="absolute inset-0 bg-background/95 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 mb-16">
             <div className="flex flex-col">
               <h3 className="font-serif text-3xl text-foreground mb-4">Subscribe to our newsletter</h3>
               <p className="text-muted-foreground mb-8">Get updates on new arrivals, exclusive offers, and our latest editorial campaigns.</p>
-              <div className="flex gap-2 max-w-md">
+              <div className="flex flex-col sm:flex-row gap-2 max-w-md">
                 <input 
                   type="email" 
                   placeholder="Enter your email address" 
-                  className="bg-transparent border border-border px-4 py-3 text-sm flex-1 outline-none text-foreground placeholder:text-muted-foreground rounded-full focus:border-primary transition-colors"
+                  className="bg-transparent border border-border px-4 py-3 text-sm flex-1 outline-none text-foreground placeholder:text-muted-foreground rounded-full focus:border-accent transition-colors"
                 />
-                <button className="bg-primary text-primary-foreground px-6 py-3 rounded-full text-sm tracking-widest uppercase hover:bg-primary/90 transition-colors shadow-sm">
+                <button className="bg-maroon-ink text-background px-6 py-3 rounded-full text-sm tracking-widest uppercase hover:bg-accent transition-colors shadow-sm mt-2 sm:mt-0">
                   Subscribe
                 </button>
               </div>
@@ -313,9 +323,9 @@ const Footer = () => {
               <h3 className="font-serif text-3xl text-foreground mb-6">Follow us on Instagram</h3>
               <div className="grid grid-cols-4 gap-2">
                 {[1,2,3,4].map(i => (
-                  <div key={i} className="aspect-square bg-muted rounded-md overflow-hidden relative group cursor-pointer">
+                  <div key={i} className="aspect-square bg-muted rounded-md overflow-hidden relative group cursor-pointer border border-border/50">
                     <img src={`/src/assets/lifestyle/hero-1.jpg`} alt="Instagram post" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                    <div className="absolute inset-0 bg-accent/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
                       <Instagram size={20} />
                     </div>
                   </div>
@@ -326,65 +336,66 @@ const Footer = () => {
         </div>
       </section>
 
-      <footer className="bg-muted/50 text-foreground pt-16 pb-10 border-t border-border">
-        <div className="container mx-auto px-4 md:px-8">
+      <footer className="bg-secondary text-secondary-foreground pt-16 pb-10 border-t border-secondary-border relative overflow-hidden">
+        <div className="absolute inset-0 bg-jali opacity-10 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-16">
             <div className="md:col-span-4 flex flex-col items-center md:items-start">
-              <img src={logo} alt="SUITIQUE" className="h-12 mb-4 mix-blend-multiply opacity-80" />
-              <p className="text-sm tracking-[0.1em] uppercase text-muted-foreground mb-6 font-medium">Wear Your Heritage</p>
-              <p className="text-sm text-muted-foreground text-center md:text-left leading-relaxed max-w-xs">
+              <img src={logo} alt="SUITIQUE" className="h-12 mb-4 brightness-0 invert opacity-90" />
+              <p className="text-sm tracking-[0.1em] uppercase text-secondary-foreground/70 mb-6 font-medium">Wear Your Heritage</p>
+              <p className="text-sm text-secondary-foreground/80 text-center md:text-left leading-relaxed max-w-xs">
                 Quietly dressing brides and connoisseurs for two generations. Crafted with love in Lucknow and Banaras.
               </p>
             </div>
             
             <div className="md:col-span-2">
-              <h4 className="font-serif text-lg mb-6 text-foreground">Shop</h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li><Link href="/shop" className="hover:text-primary transition-colors">All Products</Link></li>
-                <li><Link href="/shop?category=Bridal" className="hover:text-primary transition-colors">Bridal Collection</Link></li>
-                <li><Link href="/collections/festive" className="hover:text-primary transition-colors">Festive Edit</Link></li>
-                <li><Link href="/shop" className="hover:text-primary transition-colors">New Arrivals</Link></li>
+              <h4 className="font-serif text-lg mb-6 text-white">Shop</h4>
+              <ul className="space-y-3 text-sm text-secondary-foreground/80">
+                <li><Link href="/shop" className="hover:text-white transition-colors">All Products</Link></li>
+                <li><Link href="/shop?category=Bridal" className="hover:text-white transition-colors">Bridal Collection</Link></li>
+                <li><Link href="/collections/festive" className="hover:text-white transition-colors">Festive Edit</Link></li>
+                <li><Link href="/shop" className="hover:text-white transition-colors">New Arrivals</Link></li>
               </ul>
             </div>
             
             <div className="md:col-span-3">
-              <h4 className="font-serif text-lg mb-6 text-foreground">Customer Care</h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-primary transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Shipping & Returns</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Size Guide</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">FAQ</a></li>
+              <h4 className="font-serif text-lg mb-6 text-white">Customer Care</h4>
+              <ul className="space-y-3 text-sm text-secondary-foreground/80">
+                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Shipping & Returns</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Size Guide</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">FAQ</a></li>
               </ul>
             </div>
 
             <div className="md:col-span-3">
-              <h4 className="font-serif text-lg mb-6 text-foreground">Connect</h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li><Link href="/about" className="hover:text-primary transition-colors">Our Heritage</Link></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Store Locator</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Press & Media</a></li>
+              <h4 className="font-serif text-lg mb-6 text-white">Connect</h4>
+              <ul className="space-y-3 text-sm text-secondary-foreground/80">
+                <li><Link href="/about" className="hover:text-white transition-colors">Our Heritage</Link></li>
+                <li><a href="#" className="hover:text-white transition-colors">Store Locator</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Press & Media</a></li>
               </ul>
               <div className="flex gap-4 mt-6">
-                <a href="#" className="w-8 h-8 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                <a href="#" className="w-8 h-8 rounded-full bg-transparent border border-secondary-foreground/20 flex items-center justify-center text-white hover:bg-white hover:text-accent transition-all">
                   <Instagram size={14} />
                 </a>
-                <a href="#" className="w-8 h-8 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                <a href="#" className="w-8 h-8 rounded-full bg-transparent border border-secondary-foreground/20 flex items-center justify-center text-white hover:bg-white hover:text-accent transition-all">
                   <Facebook size={14} />
                 </a>
-                <a href="#" className="w-8 h-8 rounded-full bg-background border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                <a href="#" className="w-8 h-8 rounded-full bg-transparent border border-secondary-foreground/20 flex items-center justify-center text-white hover:bg-white hover:text-accent transition-all">
                   <Twitter size={14} />
                 </a>
               </div>
             </div>
           </div>
           
-          <Separator className="bg-border my-8" />
+          <Separator className="bg-secondary-foreground/10 my-8" />
           
-          <div className="flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
+          <div className="flex flex-col md:flex-row justify-between items-center text-xs text-secondary-foreground/60">
             <p>&copy; {new Date().getFullYear()} SUITIQUE DESIGNS. All rights reserved.</p>
             <div className="flex gap-6 mt-4 md:mt-0">
-              <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>

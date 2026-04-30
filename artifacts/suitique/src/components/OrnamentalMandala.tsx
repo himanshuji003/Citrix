@@ -1,7 +1,7 @@
 type OrnamentalMandalaProps = {
   size?: number;
   className?: string;
-  variant?: "mandala" | "lotus" | "sparkle";
+  variant?: "mandala" | "lotus" | "sparkle" | "diamond" | "paisley";
   strokeColor?: string;
 };
 
@@ -91,6 +91,68 @@ export function OrnamentalMandala({
           <path d="M40 95 H 80" />
         </g>
         <style>{`
+          @keyframes sd-draw {
+            0% { stroke-dashoffset: 200; opacity: 0; }
+            30%, 80% { opacity: 1; }
+            60% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 0; opacity: 0.6; }
+          }
+        `}</style>
+      </svg>
+    );
+  }
+
+  if (variant === "diamond") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        fill="none"
+        className={className}
+        style={{ color: strokeColor }}
+      >
+        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M32 10 L54 32 L32 54 L10 32 Z" className="[stroke-dasharray:200] [stroke-dashoffset:200] [animation:sd-draw_3s_ease-out_forwards_infinite]" />
+          <path d="M32 20 L44 32 L32 44 L20 32 Z" className="[stroke-dasharray:150] [stroke-dashoffset:150] [animation:sd-draw_3s_ease-out_forwards_infinite_0.3s]" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" className="[animation:sd-pulse_3s_ease-in-out_infinite]" />
+        </g>
+        <style>{`
+          @keyframes sd-draw {
+            0% { stroke-dashoffset: 200; opacity: 0; }
+            30%, 80% { opacity: 1; }
+            60% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 0; opacity: 0.6; }
+          }
+          @keyframes sd-pulse {
+            0%, 100% { opacity: 0.7; transform: scale(0.9); transform-origin: 32px 32px; }
+            50% { opacity: 1; transform: scale(1.2); transform-origin: 32px 32px; }
+          }
+        `}</style>
+      </svg>
+    );
+  }
+
+  if (variant === "paisley") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        fill="none"
+        className={className}
+        style={{ color: strokeColor }}
+      >
+        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" className="[transform-origin:32px_32px] [animation:sd-float_4s_ease-in-out_infinite_alternate]">
+          <path d="M32 10 C45 10 50 25 50 35 C50 48 40 54 32 54 C20 54 14 42 14 32 C14 20 22 15 32 10 Z" className="[stroke-dasharray:200] [stroke-dashoffset:200] [animation:sd-draw_3s_ease-out_forwards_infinite]" />
+          <path d="M32 20 C38 20 40 28 40 35 C40 42 35 46 32 46 C25 46 22 38 22 32 C22 25 28 20 32 20 Z" className="[stroke-dasharray:150] [stroke-dashoffset:150] [animation:sd-draw_3s_ease-out_forwards_infinite_0.3s]" />
+          <circle cx="32" cy="35" r="3" fill="currentColor" />
+        </g>
+        <style>{`
+          @keyframes sd-float {
+            from { transform: translateY(-3px) rotate(-2deg); }
+            to { transform: translateY(3px) rotate(2deg); }
+          }
           @keyframes sd-draw {
             0% { stroke-dashoffset: 200; opacity: 0; }
             30%, 80% { opacity: 1; }

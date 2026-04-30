@@ -100,26 +100,28 @@
   --primary: 38 52% 47%; /* Gold #B8893A */
   --primary-foreground: 40 52% 95%;
 
-  --secondary: 350 56% 27%; /* Maroon */
-  --secondary-foreground: 40 52% 95%;
+  --secondary: 350 60% 22%; /* Marquee Maroon */
+  --secondary-foreground: 40 60% 96%; /* Warm Cream */
 
   --muted: 38 40% 88%;
   --muted-foreground: 20 10% 40%;
 
-  --accent: 38 52% 47%; /* Gold */
-  --accent-foreground: 40 52% 95%;
+  --accent: 350 65% 28%; /* Royal Maroon */
+  --accent-foreground: 40 60% 96%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 40 52% 95%;
 
   --input: 38 40% 85%;
-  --ring: 38 52% 47%;
+  --ring: 350 65% 28%;
   
   --chart-1: 38 52% 47%;
-  --chart-2: 350 56% 27%;
+  --chart-2: 350 65% 28%;
   --chart-3: 20 16% 20%;
   --chart-4: 38 40% 88%;
   --chart-5: 38 40% 85%;
+
+  --maroon-ink: 350 50% 18%;
 
   /* Font substitution: Bharvati doesn't exist on free CDNs. Using Cormorant Garamond */
   --app-font-sans: 'Inter', sans-serif;
@@ -223,8 +225,8 @@
     @apply border-border;
   }
 
-  body {
-    @apply font-sans antialiased bg-background text-foreground;
+  html, body {
+    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden;
   }
 }
 
@@ -239,6 +241,43 @@
   }
   .no-default-hover-elevate {}
   .no-default-active-elevate {}
+
+  .text-shadow-ink-bleed {
+    text-shadow: 0 0 8px hsl(var(--accent) / 0.4);
+    animation: fade-shadow 2s ease-out forwards;
+  }
+
+  @keyframes fade-shadow {
+    from { text-shadow: 0 0 12px hsl(var(--accent) / 0.6); }
+    to { text-shadow: 0 0 0px hsl(var(--accent) / 0); }
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 8s linear infinite;
+  }
+
+  @keyframes ping-gold {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  
+  .animate-ping-gold {
+    animation: ping-gold 0.6s cubic-bezier(0, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes jali-pan {
+    0% { background-position: 0 0; }
+    100% { background-position: 100px 100px; }
+  }
+
+  .bg-jali {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23B8893A' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+  }
 
   .toggle-elevate::before,
   .toggle-elevate-2::before {
